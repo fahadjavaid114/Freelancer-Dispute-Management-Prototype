@@ -1,104 +1,31 @@
 import { useEffect, useState } from "react";
-
-import { getDisputes, updateDispute } from "../services/api";
-
-
+import { getDisputes, updateDispute, statuses } from "../services/api";
 function AdminPanel() {
-
-  const [disputes, setDisputes] = useState([]);
-
-  // load all disputes
-
-  const loadData = () => {
-
-    getDisputes().then((res) => {
-
-      setDisputes(res.data);
-
-    });
-
-  };
-
+  const [disputes, setDisputes] = useState(null);
+  const [error, setError] = useState("");
   useEffect(() => {
-
-    loadData();
-
+    let active = true;
+    getDisputes().then(({ data }) => { if (active) setDisputes(data); })
+      .catch(err => { if (active) setError(err.message); });
+    return () => { active = false; };
   }, []);
-
-  // update status
-
   const updateStatus = async (id, status) => {
-
-    await updateDispute(id, {
-
-      status: status
-
-    });
-
-    loadData(); // refresh data
-
+    try {
+      const { data } = await updateDispute(id, { status });
+      setDisputes(items => items.map(item => item.id === id ? data : item));
+      setError("");
+    } catch (err) { setError(err.message); }
   };
-
-  return (
-
-    <div style={{ padding: "20px" }}>
-
-      <h2>Admin Panel</h2>
-
-      {disputes.map((d) => (
-
-        <div
-
-          key={d.id}
-
-          style={{
-
-            border: "1px solid black",
-
-            margin: "10px",
-
-            padding: "10px"
-
-          }}
-
-        >
-
-          <h3>{d.project}</h3>
-
-          <p><b>Client:</b> {d.client}</p>
-
-          <p><b>Freelancer:</b> {d.freelancer}</p>
-
-          <p><b>Status:</b> {d.status}</p>
-
-          {/* STATUS BUTTONS */}
-
-          <button onClick={() => updateStatus(d.id, "Pending")}>
-
-            Pending
-
-          </button>
-
-          <button onClick={() => updateStatus(d.id, "Under Review")}>
-
-            Under Review
-
-          </button>
-
-          <button onClick={() => updateStatus(d.id, "Resolved")}>
-
-            Resolved
-
-          </button>
-
-        </div>
-
-      ))}
-
-    </div>
-
-  );
-
+  return <section><h1>Demo admin</h1>
+    <p className="muted">This screen illustrates status transitions only. It has no authentication or real administrative privileges.</p>
+    {error && <p role="alert">{error}</p>}
+    {disputes === null ? <p>Loading cases…</p> : disputes.length === 0 ? <p>No cases.</p> :
+      <div className="grid">{disputes.map(d => <article className="card" key={d.id}>
+        <h2>{d.project}</h2><p><b>Client:</b> {d.client}</p><p><b>Freelancer:</b> {d.freelancer}</p>
+        <label>Status<select value={d.status} onChange={e => updateStatus(d.id, e.target.value)}>
+          {statuses.map(status => <option key={status}>{status}</option>)}
+        </select></label>
+      </article>)}</div>}
+  </section>;
 }
-
 export default AdminPanel;
