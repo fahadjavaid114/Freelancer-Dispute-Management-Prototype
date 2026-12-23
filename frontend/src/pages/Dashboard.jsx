@@ -1,77 +1,18 @@
 import { useEffect, useState } from "react";
-
-import { getDisputes } from "../services/api";
-
+import { getDisputes, statuses } from "../services/api";
 function Dashboard() {
-
-  const [disputes, setDisputes] = useState([]);
-
+  const [disputes, setDisputes] = useState(null);
+  const [error, setError] = useState("");
   useEffect(() => {
-
-    getDisputes().then((res) => {
-
-      setDisputes(res.data);
-
-    });
-
+    let active = true;
+    getDisputes().then(({ data }) => { if (active) setDisputes(data); })
+      .catch(err => { if (active) setError(err.message); });
+    return () => { active = false; };
   }, []);
-
-  // counts
-
-  const total = disputes.length;
-
-  const pending = disputes.filter(d => d.status === "Pending").length;
-
-  const review = disputes.filter(d => d.status === "Under Review").length;
-
-  const resolved = disputes.filter(d => d.status === "Resolved").length;
-
-  return (
-
-    <div style={{ padding: "20px" }}>
-
-      <h2>📊 Dashboard</h2>
-
-      <div style={{ display: "flex", gap: "20px" }}>
-
-        <div style={{ border: "1px solid black", padding: "10px" }}>
-
-          <h3>Total</h3>
-
-          <p>{total}</p>
-
-        </div>
-
-        <div style={{ border: "1px solid orange", padding: "10px" }}>
-
-          <h3>Pending</h3>
-
-          <p>{pending}</p>
-
-        </div>
-
-        <div style={{ border: "1px solid blue", padding: "10px" }}>
-
-          <h3>Under Review</h3>
-
-          <p>{review}</p>
-
-        </div>
-
-        <div style={{ border: "1px solid green", padding: "10px" }}>
-
-          <h3>Resolved</h3>
-
-          <p>{resolved}</p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  );
-
+  return <section><h1>Dashboard</h1>
+    <p className="muted">Counts reflect the current browser's fictional cases.</p>
+    {error ? <p role="alert">{error}</p> : disputes === null ? <p>Loading metrics…</p> :
+      <div className="grid metrics">{[["Total", disputes.length], ...statuses.map(s => [s, disputes.filter(d => d.status === s).length])].map(([label, count]) => <article className="card" key={label}><h2>{label}</h2><strong>{count}</strong></article>)}</div>}
+  </section>;
 }
-
 export default Dashboard;
