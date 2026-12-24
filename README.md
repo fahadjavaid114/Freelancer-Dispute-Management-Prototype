@@ -14,6 +14,8 @@ The archived submission contains React pages and an empty backend entry point. N
 
 All data is reset when the browser reloads. The demo admin screen is intentionally unauthenticated. No real users, network API, database, settlement, payment or notifications are implemented. Never enter private or financial information.
 
+The static build uses hash-based routes, so GitHub Pages can open a shared route or refresh it without a server-side route handler. As before, reloading clears the in-memory records.
+
 ## Run locally
 
 Use Node.js 22.12+ or a supported newer release.

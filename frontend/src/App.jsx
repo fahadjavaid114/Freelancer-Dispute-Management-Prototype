@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import { HashRouter, Routes, Route, NavLink } from "react-router-dom";
 import CreateDispute from "./pages/CreateDispute";
 import DisputeList from "./pages/DisputeList";
 import DisputeDetails from "./pages/DisputeDetails";
@@ -8,7 +8,7 @@ import "./App.css";
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <header><div className="brand">Freelancer Disputes <small>Prototype</small></div>
         <nav aria-label="Main navigation">
           <NavLink end to="/">Cases</NavLink>
@@ -28,7 +28,7 @@ function App() {
           <Route path="*" element={<p>Page not found. <NavLink to="/">Return to cases</NavLink></p>} />
         </Routes>
       </main>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 export default App;
