@@ -1,10 +1,10 @@
 # Freelancer Dispute Management Prototype
 
+**Live demo:** [https://fahadjavaid114.github.io/Freelancer-Dispute-Management-Prototype/](https://fahadjavaid114.github.io/Freelancer-Dispute-Management-Prototype/)
+
 Originally created by Fahad Javaid as a Web Technologies quiz project, this React prototype explores case intake, conversation history and dispute status tracking for hypothetical freelance work.
 
 The archived submission contains React pages and an empty backend entry point. No original Express API implementation survived. The published version uses an isolated in-memory demo; it is not a service that handles real disputes or money.
-
-**Live demo:** [Open on GitHub Pages](https://fahadjavaid114.github.io/Freelancer-Dispute-Management-Prototype/)
 
 ## What you can explore
 
@@ -18,7 +18,14 @@ All data is reset when the browser reloads. The demo admin screen is intentional
 
 The static build uses hash-based routes, so GitHub Pages can open a shared route or refresh it without a server-side route handler. As before, reloading clears the in-memory records.
 
-## Run locally
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/Freelancer-Dispute-Management-Prototype.git
+cd Freelancer-Dispute-Management-Prototype
+```
 
 Use Node.js 22.12+ or a supported newer release.
 
