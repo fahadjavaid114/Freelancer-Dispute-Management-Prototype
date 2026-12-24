@@ -4,6 +4,8 @@ Originally created by Fahad Javaid as a Web Technologies quiz project, this Reac
 
 The archived submission contains React pages and an empty backend entry point. No original Express API implementation survived. The published version uses an isolated in-memory demo; it is not a service that handles real disputes or money.
 
+**Live demo:** [Open on GitHub Pages](https://fahadjavaid114.github.io/Freelancer-Dispute-Management-Prototype/)
+
 ## What you can explore
 
 - Create a fictional case with a project, participant aliases, sample amount and issue description.
@@ -41,3 +43,7 @@ npm run build
 - `frontend/test/`: independent service tests.
 
 The original React page concepts are retained. The demo service, validation, navigation, styling and tests were added during repository preparation. The empty backend scaffold, unused starter assets and generated dependencies are not included.
+
+## GitHub Pages deployment
+
+The published static assets are on `gh-pages`. Rebuild from `frontend/` using `npm ci` and `npm run build`, then publish only the generated `dist/` files and `.nojekyll`. Hash routing supports direct case links on static hosting.
